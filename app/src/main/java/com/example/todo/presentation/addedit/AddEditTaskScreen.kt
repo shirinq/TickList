@@ -34,6 +34,7 @@ fun AddEditTaskScreen(
         String,
         Category,
         Priority,
+        Long?
     ) -> Unit,
     onBackClick:()-> Unit
 ) {
@@ -80,7 +81,8 @@ fun AddEditTaskScreen(
             title.trim(),
             description.trim(),
             selectedCategory,
-            selectedPriority
+            selectedPriority,
+            dueDateMillis
         )
     }
 

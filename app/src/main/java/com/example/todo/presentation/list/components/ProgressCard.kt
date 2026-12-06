@@ -30,7 +30,17 @@ import com.example.todo.presentation.theme.TextColorLight
 
 @Composable
 fun ProgressCard(completedTasks: Int, totalTasks: Int) {
-    val percentage = (completedTasks * 100) / totalTasks
+    val percentage = if (totalTasks == 0) {
+        0
+    } else {
+        (completedTasks * 100) / totalTasks
+    }
+
+    val progress = if (totalTasks == 0) {
+        0f
+    } else {
+        completedTasks.toFloat() / totalTasks
+    }
 
     Column(
         modifier = Modifier
@@ -60,7 +70,7 @@ fun ProgressCard(completedTasks: Int, totalTasks: Int) {
         }
         Spacer(modifier = Modifier.height(5.dp))
         LinearProgressIndicator(
-            progress = { completedTasks.toFloat()/totalTasks },
+            progress = { progress },
             modifier = Modifier.fillMaxWidth().height(7.dp),
             trackColor = LinearTrackColor,
             color = Secondary,

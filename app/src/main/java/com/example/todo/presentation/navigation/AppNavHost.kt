@@ -25,7 +25,7 @@ fun AppNavigation() {
         }
 
         composable<AddEditTask> {
-            AddEditTaskScreen(onSaveClick = {title: String, description: String, category: Category, priority: Priority->},
+            AddEditTaskScreen(onSaveClick = {title: String, description: String, category: Category, priority: Priority, date:Long?->},
                 onBackClick={navController.popBackStack()})
         }
     }
