@@ -23,8 +23,7 @@ import com.example.todo.domain.model.Todo
 import com.example.todo.presentation.model.displayName
 import com.example.todo.presentation.theme.TextColorBlack
 import com.example.todo.presentation.theme.TextColorGrey
-import java.util.Locale
-import java.util.Locale.getDefault
+
 
 @Composable
 fun TodoItem(

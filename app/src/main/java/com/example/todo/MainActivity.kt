@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.example.todo.presentation.navigation.AppNavigation
 import com.example.todo.presentation.theme.TodoTheme
-import com.example.todo.presentation.todo.list.TodoListScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TodoTheme {
-                TodoListScreen({}, {})
+                AppNavigation()
             }
         }
     }
