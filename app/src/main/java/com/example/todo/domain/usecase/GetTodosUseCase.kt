@@ -5,7 +5,7 @@ import com.example.todo.domain.repository.ITodoRepository
 import kotlinx.coroutines.flow.Flow
 
 class GetTodosUseCase(private val repository: ITodoRepository) {
-    suspend operator fun invoke(): Flow<List<Todo>> {
+    operator fun invoke(): Flow<List<Todo>> {
         return repository.getTodos()
     }
 }

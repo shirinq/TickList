@@ -5,7 +5,9 @@ import com.example.todo.domain.repository.ITodoRepository
 
 class AddTodoUseCase(private val repository: ITodoRepository) {
     suspend operator fun invoke(todo: Todo){
-        if (todo.title.isBlank()) return
+        require(todo.title.isNotBlank()) {
+            "Task title cannot be empty"
+        }
 
         repository.addTodo(todo)
     }

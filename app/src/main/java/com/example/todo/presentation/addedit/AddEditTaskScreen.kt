@@ -3,32 +3,48 @@ package com.example.todo.presentation.addedit
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.todo.R
 import com.example.todo.domain.model.Category
 import com.example.todo.domain.model.Priority
+import com.example.todo.presentation.addedit.components.CategorySelector
 import com.example.todo.presentation.addedit.components.PrioritySelector
 import com.example.todo.presentation.addedit.components.TaskBasicInfo
 import com.example.todo.presentation.theme.BackgroundColor
 import com.example.todo.presentation.theme.TextColorDark
-import com.example.todo.presentation.todo.addedit.components.CategorySelector
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 @Composable
 fun AddEditTaskScreen(
+    taskId: String?,
     onSaveClick: (
         String,
         String,
@@ -36,7 +52,7 @@ fun AddEditTaskScreen(
         Priority,
         Long?
     ) -> Unit,
-    onBackClick:()-> Unit
+    onBackClick:()-> Unit,
 ) {
 
     var title by remember {
@@ -69,11 +85,17 @@ fun AddEditTaskScreen(
 
     val datePickerState = rememberDatePickerState()
 
-    val formattedDate = dueDateMillis?.let {
+    val dateFormatter = remember {
         SimpleDateFormat(
             "EEEE, MMMM d, yyyy",
             Locale.getDefault()
-        ).format(Date(it))
+        ).apply {
+            timeZone = java.util.TimeZone.getTimeZone("UTC")
+        }
+    }
+
+    val formattedDate = dueDateMillis?.let {
+        dateFormatter.format(Date(it))
     } ?: "Select due date"
 
     val handleSave = {
@@ -105,7 +127,9 @@ fun AddEditTaskScreen(
                 title = title,
                 description = description,
                 setTitle = { title = it },
-                setDesc = { description = it })
+                setDesc = { description = it },
+                titleError= titleError
+            )
 
             // Category
 
@@ -122,21 +146,13 @@ fun AddEditTaskScreen(
 
             // Priority
 
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = "Priority",
-                    style = MaterialTheme.typography.titleMedium
-                )
+            PrioritySelector(
+                selectedPriority = selectedPriority,
+                onPrioritySelected = {
+                    selectedPriority = it
+                }
+            )
 
-                PrioritySelector(
-                    selectedPriority = selectedPriority,
-                    onPrioritySelected = {
-                        selectedPriority = it
-                    }
-                )
-            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -172,15 +188,11 @@ fun AddEditTaskScreen(
 
     if (showDatePicker) {
         DatePickerDialog(
-            onDismissRequest = {
-                showDatePicker = false
-            },
+            onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        dueDateMillis =
-                            datePickerState.selectedDateMillis
-
+                        dueDateMillis = datePickerState.selectedDateMillis
                         showDatePicker = false
                     }
                 ) {
@@ -188,18 +200,12 @@ fun AddEditTaskScreen(
                 }
             },
             dismissButton = {
-                TextButton(
-                    onClick = {
-                        showDatePicker = false
-                    }
-                ) {
+                TextButton(onClick = { showDatePicker = false }) {
                     Text("Cancel")
                 }
             }
         ) {
-            DatePicker(
-                state = datePickerState
-            )
+            DatePicker(state = datePickerState)
 
         }
     }
@@ -216,7 +222,10 @@ fun TopBar(onBackClick:()-> Unit) {
         },
         navigationIcon = {
             TextButton(onClick = onBackClick) {
-                Text(text="←", fontSize = 24.sp)
+                Icon(
+                    painter = painterResource(R.drawable.arrow_back_24dp),
+                    contentDescription = "back"
+                )
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(

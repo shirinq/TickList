@@ -7,7 +7,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.Placeholder
 import com.example.todo.presentation.theme.Focused
 
 @Composable
@@ -17,13 +16,18 @@ fun AppTextField(
     modifier: Modifier = Modifier,
     label: String,
     placeholder: String? = null,
-    singleLine: Boolean = false,
-    maxLines: Int = 1
+    singleLine: Boolean = true,
+    maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
+    isError: Boolean = false,
+    readOnly: Boolean = false,
+    trailingIcon:  @Composable (() -> Unit)? = null
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
+        isError = isError,
+        readOnly = readOnly,
         label = {
             Text(text = label)
         },
@@ -36,6 +40,7 @@ fun AppTextField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Focused,
             focusedLabelColor = Focused
-        )
+        ),
+        trailingIcon = trailingIcon
     )
 }

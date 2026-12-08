@@ -9,9 +9,9 @@ import androidx.compose.ui.unit.dp
 import com.example.todo.presentation.components.AppTextField
 
 @Composable
-fun TaskBasicInfo(title: String, description: String, setTitle:(txt: String)-> Unit, setDesc:(txt: String)-> Unit){
+fun TaskBasicInfo(title: String, description: String, titleError: Boolean, setTitle:(txt: String)-> Unit, setDesc:(txt: String)-> Unit){
     Column(){
-        AppTextField(value = title, onValueChange = setTitle, label = "Task Title", singleLine = true )
+        AppTextField(value = title, onValueChange = setTitle, label = "Task Title", singleLine = true, isError = titleError )
         Spacer(Modifier.height(15.dp))
         AppTextField(value = description, onValueChange = setDesc, label = "Description", placeholder = "Description (optional)" )
     }

@@ -3,10 +3,7 @@ package com.example.todo.presentation.navigation
 import kotlinx.serialization.Serializable
 
 @Serializable
-object AddEditTask
+data class AddEditTask(val taskId: String? = null)
 
 @Serializable
 object TodoList
-
-@Serializable
-data class TaskDetail(val taskId: String)
