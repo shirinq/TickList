@@ -3,6 +3,8 @@ package com.bestapp.ticklist.di
 import android.content.Context
 import com.bestapp.ticklist.data.local.TodoDatabaseProvider
 import com.bestapp.ticklist.data.repository.TodoRepositoryImp
+import com.bestapp.ticklist.data.util.SystemTimeProvider
+import com.bestapp.ticklist.data.util.UuidGenerator
 import com.bestapp.ticklist.domain.repository.ITodoRepository
 import com.bestapp.ticklist.domain.usecase.AddTodoUseCase
 import com.bestapp.ticklist.domain.usecase.DeleteTodoUseCase
@@ -10,6 +12,8 @@ import com.bestapp.ticklist.domain.usecase.GetTodoUseCase
 import com.bestapp.ticklist.domain.usecase.GetTodosUseCase
 import com.bestapp.ticklist.domain.usecase.ToggleTodoCompletionUseCase
 import com.bestapp.ticklist.domain.usecase.UpdateTodoUseCase
+import com.bestapp.ticklist.domain.util.IdGenerator
+import com.bestapp.ticklist.domain.util.TimeProvider
 import com.bestapp.ticklist.presentation.addedit.AddEditTodoViewModelFactory
 import com.bestapp.ticklist.presentation.list.TodoListViewModelFactory
 
@@ -21,6 +25,9 @@ class AppContainer(context: Context) {
         TodoRepositoryImp(database.todoDao())
     }
 
+    private val timeProvider: TimeProvider = SystemTimeProvider()
+    private val idGenerator: IdGenerator = UuidGenerator()
+
     val getTodosUseCase by lazy {
         GetTodosUseCase(todoRepository)
     }
@@ -30,7 +37,7 @@ class AppContainer(context: Context) {
     }
 
     val addTodoUseCase by lazy {
-        AddTodoUseCase(todoRepository)
+        AddTodoUseCase(todoRepository, idGenerator, timeProvider)
     }
 
     val updateTodoUseCase by lazy {
@@ -42,7 +49,7 @@ class AppContainer(context: Context) {
     }
 
     val toggleTodoCompletionUseCase by lazy {
-        ToggleTodoCompletionUseCase(todoRepository)
+        ToggleTodoCompletionUseCase(todoRepository, timeProvider)
     }
 
     fun createTodoListViewModelFactory() =

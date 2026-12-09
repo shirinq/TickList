@@ -8,12 +8,12 @@ import com.bestapp.ticklist.domain.repository.ITodoRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class TodoRepositoryImp(private val todoDao: ITodoDao): ITodoRepository {
+class TodoRepositoryImp(private val todoDao: ITodoDao) : ITodoRepository {
 
     override fun getTodos(): Flow<List<Todo>> {
         return todoDao.observeTodos().map { entities ->
-                entities.map { it.toDomain() }
-            }
+            entities.map { it.toDomain() }
+        }
     }
 
     override fun getTodo(id: String): Flow<Todo?> {
@@ -25,7 +25,9 @@ class TodoRepositoryImp(private val todoDao: ITodoDao): ITodoRepository {
     }
 
     override suspend fun updateTodo(todo: Todo) {
-        todoDao.upsertTodo(todo.toEntity())
+        val updatedRows = todoDao.updateTodo(todo.toEntity())
+
+        check(updatedRows > 0) { "This task no longer exists" }
     }
 
     override suspend fun deleteTodo(todo: Todo) {

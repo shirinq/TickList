@@ -87,15 +87,13 @@ class AddEditTodoViewModel(
 
             try {
                 if (taskId == null) {
-                    val newTodo = Todo(
+                    addTodoUseCase(
                         title = title,
                         description = description,
                         category = category,
                         priority = priority,
                         dueDate = dueDate
                     )
-
-                    addTodoUseCase(newTodo)
                 } else {
                     val existingTodo = _uiState.value.todo
                         ?: throw IllegalStateException(

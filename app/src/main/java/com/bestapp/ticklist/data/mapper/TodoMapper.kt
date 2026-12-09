@@ -9,8 +9,10 @@ fun TodoEntity.toDomain(): Todo {
     return Todo(
         id = id,
         title = title,
-        category = Category.valueOf(category),
-        priority = Priority.valueOf(priority),
+        category = Category.entries.firstOrNull { it.name == category }
+            ?: Category.PERSONAL,
+        priority = Priority.entries.firstOrNull { it.name == priority }
+            ?: Priority.MEDIUM,
         description = description,
         dueDate = dueDate,
         creationDate = creationDate,
