@@ -1,6 +1,7 @@
 package com.example.todo.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -15,6 +16,7 @@ import com.example.todo.TodoApplication
 import com.example.todo.domain.model.Category
 import com.example.todo.domain.model.Priority
 import com.example.todo.presentation.addedit.AddEditTaskScreen
+import com.example.todo.presentation.addedit.AddEditTodoViewModel
 import com.example.todo.presentation.list.TodoListScreen
 import com.example.todo.presentation.list.TodoListViewModel
 
@@ -76,17 +78,50 @@ fun AppNavigation() {
                 .toRoute<AddEditTask>()
                 .taskId
 
+            val context = LocalContext.current
+            val app = context.applicationContext as TodoApplication
+
+            // Create the ViewModel factory
+            val factory = remember(app) {
+                app.appContainer.createAddEditTodoViewModelFactory()
+            }
+
+            // Obtain the ViewModel
+            val addEditTodoViewModel: AddEditTodoViewModel = viewModel(
+                factory = factory
+            )
+
+            LaunchedEffect(taskId) {
+                if (taskId != null) {
+                    addEditTodoViewModel.getTodo(taskId)
+                }
+            }
+
+            // Observe the ViewModel state
+            val uiState by addEditTodoViewModel.uiState.collectAsState()
+
             AddEditTaskScreen(
+                uiState = uiState,
                 taskId = taskId,
 
-                onSaveClick = {
-                        title: String,
-                        description: String,
-                        category: Category,
-                        priority: Priority,
-                        date: Long? ->
+                onSaveClick = { taskId: String?,
+                                title: String,
+                                description: String,
+                                category: Category,
+                                priority: Priority,
+                                dueDate: Long? ->
 
-                    // We'll connect this to AddEditTodoViewModel next.
+                    addEditTodoViewModel.saveTodo(
+                        taskId,
+                        title,
+                        description,
+                        category,
+                        priority,
+                        dueDate
+                    )
+                },
+                onDeleteClick = {
+                    addEditTodoViewModel.deleteTodo()
                 },
 
                 onBackClick = {

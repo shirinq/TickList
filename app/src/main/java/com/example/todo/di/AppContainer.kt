@@ -50,4 +50,14 @@ class AppContainer(context: Context) {
             getTodosUseCase = getTodosUseCase,
             toggleTodoCompletionUseCase = toggleTodoCompletionUseCase
         )
+
+
+    fun createAddEditTodoViewModelFactory() =
+        AddEditTodoViewModelFactory(
+            getTodoUseCase = getTodoUseCase,
+            updateTodoUseCase = updateTodoUseCase,
+            deleteTodoUseCase = deleteTodoUseCase,
+            addTodoUseCase = addTodoUseCase
+        )
+
 }

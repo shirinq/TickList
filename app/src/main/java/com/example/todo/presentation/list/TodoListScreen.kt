@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.todo.domain.model.Todo
+import com.example.todo.presentation.components.AppLoading
 import com.example.todo.presentation.list.components.AddTodoButton
 import com.example.todo.presentation.list.components.Header
 import com.example.todo.presentation.list.components.ProgressCard
@@ -79,18 +80,9 @@ fun TodoListScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            when {
-                uiState.isLoading -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
-                    }
-                }
+            AppLoading(uiState.isLoading)
 
+            when {
                 uiState.errorMessage != null -> {
                     Box(
                         modifier = Modifier
