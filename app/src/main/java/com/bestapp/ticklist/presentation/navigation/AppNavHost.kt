@@ -67,7 +67,10 @@ fun AppNavigation() {
                     if (todo.isCompleted != isChecked) {
                         todoListViewModel.toggleTodoCompletion(todo)
                     }
-                }
+                },
+                onClear={
+                    todoListViewModel.clearError()
+                },
             )
         }
 

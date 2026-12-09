@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bestapp.ticklist.domain.model.Category
 import com.bestapp.ticklist.domain.model.Priority
-import com.bestapp.ticklist.domain.model.Todo
 import com.bestapp.ticklist.domain.usecase.AddTodoUseCase
 import com.bestapp.ticklist.domain.usecase.DeleteTodoUseCase
 import com.bestapp.ticklist.domain.usecase.GetTodoUseCase

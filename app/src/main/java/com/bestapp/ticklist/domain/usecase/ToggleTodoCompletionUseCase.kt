@@ -6,9 +6,10 @@ import com.bestapp.ticklist.domain.util.TimeProvider
 
 class ToggleTodoCompletionUseCase(private val repository: ITodoRepository, private val timeProvider: TimeProvider) {
     suspend operator fun invoke(todo: Todo) {
+        val nowCompleted = !todo.isCompleted
         val updatedTodo = todo.copy(
-            isCompleted = !todo.isCompleted,
-            completionDate = timeProvider.nowMillis()
+            isCompleted = nowCompleted,
+            completionDate = if (nowCompleted) timeProvider.nowMillis() else null
         )
 
         repository.updateTodo(updatedTodo)
