@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.todo"
+    namespace = "com.bestapp.ticklist"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
