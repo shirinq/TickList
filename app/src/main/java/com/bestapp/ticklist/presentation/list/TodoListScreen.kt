@@ -101,17 +101,6 @@ fun TodoListScreen(
             AppLoading(uiState.isLoading)
 
             when {
-                uiState.errorMessage != null -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(text = uiState.errorMessage)
-                    }
-                }
-
                 uiState.todos.isEmpty() -> {
                     Box(
                         modifier = Modifier
