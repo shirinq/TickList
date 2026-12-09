@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.todo"
+        applicationId = "com.bestapp.ticklist"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

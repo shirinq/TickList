@@ -58,6 +58,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun AddEditTaskScreen(
     uiState: AddEditTodoUiState,
+    taskId: String?,
     onClear: () -> Unit,
     onSaveClick: (
         String?,
@@ -103,7 +104,7 @@ fun AddEditTaskScreen(
 
     val datePickerState = rememberDatePickerState()
 
-    val dateFormatter = rememberSaveable {
+    val dateFormatter = remember {
         SimpleDateFormat(
             "EEEE, MMMM d, yyyy",
             Locale.getDefault()
@@ -118,7 +119,7 @@ fun AddEditTaskScreen(
 
     val handleSave = {
         onSaveClick(
-            uiState.todo?.id,
+            taskId,
             title.trim(),
             description.trim(),
             selectedCategory,
@@ -129,16 +130,19 @@ fun AddEditTaskScreen(
 
     val scrollState = rememberScrollState()
 
+    var formInitialized by rememberSaveable { mutableStateOf(false) }
+
     LaunchedEffect(uiState.todo) {
-        uiState.todo?.let { todo ->
+        val todo = uiState.todo
+        if (todo != null && !formInitialized) {
             title = todo.title
             description = todo.description
             selectedCategory = todo.category
             selectedPriority = todo.priority
             dueDateMillis = todo.dueDate
+            formInitialized = true
         }
 
-        datePickerState.selectedDateMillis = uiState.todo?.dueDate
     }
 
     LaunchedEffect(uiState.isDeleted, uiState.isSaved) {
@@ -147,22 +151,29 @@ fun AddEditTaskScreen(
     }
 
     LaunchedEffect(uiState.isTaskNotFound, uiState.errorMessage, snackbarHostState) {
-        if (uiState.isTaskNotFound or !uiState.errorMessage.isNullOrBlank())
-            snackbarHostState.showSnackbar(uiState.errorMessage ?: "No Task Has Been Found!")
-        delay(3000.milliseconds)
-        onClear()
+        val message = uiState.errorMessage
+            ?: if (uiState.isTaskNotFound) "No task has been found!" else null
+
+        if (message != null) {
+            snackbarHostState.showSnackbar(message)
+            onClear()
+        }
     }
+
+    val actionsDisabled = uiState.isLoading ||
+            (!taskId.isNullOrBlank() && uiState.todo == null)
 
     Scaffold(
         snackbarHost = {
             SnackbarHost(hostState = snackbarHostState)
         },
         containerColor = BackgroundColor,
-        topBar = { TopBar(taskId = uiState.todo?.id, onBackClick) },
+        topBar = { TopBar(taskId = taskId, onBackClick) },
         bottomBar = {
             BottomBar(
                 taskId = uiState.todo?.id,
                 title,
+                isLoading = actionsDisabled,
                 setTitleError = { titleError = it },
                 onSaveClick = handleSave,
                 onDeleteClick = onDeleteClick
@@ -180,7 +191,7 @@ fun AddEditTaskScreen(
                 TaskBasicInfo(
                     title = title,
                     description = description,
-                    setTitle = { title = it },
+                    setTitle = { title = it; titleError = false },
                     setDesc = { description = it },
                     titleError = titleError
                 )
@@ -220,6 +231,7 @@ fun AddEditTaskScreen(
 
                     OutlinedButton(
                         onClick = {
+                            datePickerState.selectedDateMillis = dueDateMillis
                             showDatePicker = true
                         },
                         modifier = Modifier.fillMaxWidth()

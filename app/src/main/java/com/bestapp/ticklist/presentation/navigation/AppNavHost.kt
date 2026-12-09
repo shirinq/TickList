@@ -101,6 +101,7 @@ fun AppNavigation() {
 
             AddEditTaskScreen(
                 uiState = uiState,
+                taskId = taskId,
                 onClear={
                     addEditTodoViewModel.clearError()
                 },
